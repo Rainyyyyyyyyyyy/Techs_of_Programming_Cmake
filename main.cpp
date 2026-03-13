@@ -3,7 +3,13 @@
 #include <chrono>
 #include <thread>
 
+#include "FileMonitor.h"
+
 namespace fs = std::filesystem; // сокращение для filesystem
+
+
+
+
 
 int main(){
 
@@ -17,7 +23,7 @@ int main(){
     while(true){
         if(fs::exists(path)){           // существует ли файл по пути path
             std::cout<<"Filename: "<<path.filename()<<'\n'; 
-            std::cout<<"Filesize: "<<fs::file_size(path)<<"bytes\n";
+            std::cout<<"Filesize: "<<fs::file_size(path)<<" bytes\n";
             std::cout<<"============================================================\n";
         }else{
             std::cout<<"File does not exist.\n";
